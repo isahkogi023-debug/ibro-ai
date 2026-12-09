@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182d">
+<title>IBRO AI — Personal Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a30;--panel2:#17233d;--line:#263552;--text:#edf3ff;--muted:#9eacc7;--blue:#6d8cff;--cyan:#5eead4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2a50 0,transparent 42%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif;min-height:100vh}
+.app{max-width:1050px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{height:44px;width:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#647dff,#3bd6c2);font-size:22px;font-weight:800;color:#071225}
+h1{font:800 21px Manrope;margin:0;letter-spacing:-.6px}.sub{font-size:12px;color:var(--muted);margin-top:2px}.status{font-size:12px;color:var(--cyan);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%}
+main{flex:1;display:flex;flex-direction:column;max-width:790px;width:100%;margin:0 auto;padding:34px 0 20px}
+.welcome{text-align:center;margin:auto auto 25px}.orb{width:72px;height:72px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#283e75,#163f51);border:1px solid #49618d;font-size:32px;box-shadow:0 12px 55px #1d4b7955}
+h2{font:800 clamp(25px,4vw,34px) Manrope;margin:0 0 8px;letter-spacing:-1px}.welcome p{color:var(--muted);margin:0}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 auto 22px;width:100%;max-width:650px}
+.suggestion{border:1px solid var(--line);background:#111a30bb;color:var(--text);padding:14px;border-radius:14px;text-align:left;cursor:pointer;font:500 13px 'DM Sans';transition:.2s}
+.suggestion:hover{border-color:var(--blue);background:var(--panel2)}.suggestion span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+#chat{display:flex;flex-direction:column;gap:15px;padding:5px 0 18px}
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:92%}.msg.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:#20345d;color:#a9bbff;font-size:12px;font-weight:700}.user .avatar{background:#245d60;color:#a8fff0}
+.bubble{padding:12px 15px;border:1px solid var(--line);background:var(--panel);border-radius:4px 16px 16px 16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#1b3150;border-color:#304c73;border-radius:16px 4px 16px 16px}
+.composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 20%);padding:18px 0 6px}.inputbox{display:flex;align-items:flex-end;gap:10px;background:#121d34;border:1px solid #344563;border-radius:18px;padding:10px;box-shadow:0 15px 40px #0004}
+textarea{resize:none;flex:1;background:transparent;border:0;outline:0;color:var(--text);font:15px 'DM Sans';padding:8px;max-height:140px;min-height:28px}textarea::placeholder{color:#7f8eaa}
+button{font:600 13px 'DM Sans';cursor:pointer}.send{border:0;border-radius:12px;background:linear-gradient(135deg,#718cff,#45cbbb);color:#081528;padding:11px 17px;font-weight:700}.send:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:10px 5px}.clear{background:transparent;border:0;color:var(--muted)}.clear:hover{color:var(--text)}
+footer{text-align:center;color:#71809c;font-size:11px;padding:12px}
+@media(max-width:600px){.app{padding:14px}.suggestions{grid-template-columns:1fr}.welcome{margin-top:30px}.status{font-size:0}.status .dot{font-size:12px}}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">I</div><div><h1>IBRO AI</h1><div class="sub">Your personal AI assistant</div></div></div><div class="status"><span class="dot"></span> Ready to help</div></header>
+<main>
+<section class="welcome" id="welcome"><div class="orb">✦</div><h2>What can I help you with?</h2><p>Ask a question, explore an idea, or get something done.</p></section>
+<section class="suggestions" id="suggestions">
+<button class="suggestion" data-prompt="Help me organise my tasks for this week.">▦ Plan my week<span>Organise tasks and priorities</span></button>
+<button class="suggestion" data-prompt="Explain an interesting business idea I could research.">◈ Explore a business idea<span>Research and develop an idea</span></button>
+<button class="suggestion" data-prompt="Teach me a new topic in a simple, step-by-step way.">⌁ Learn something new<span>Clear explanations and examples</span></button>
+<button class="suggestion" data-prompt="Help me write a clear and professional email.">✎ Write something<span>Draft, edit, and improve text</span></button>
+</section>
+<section id="chat" aria-live="polite"></section>
+<div class="composer"><div class="inputbox"><textarea id="prompt" rows="1" placeholder="Message IBRO AI…" aria-label="Message IBRO AI"></textarea><button class="send" id="send">Send ↑</button></div><div class="tools"><span>Enter to send · Shift + Enter for a new line</span><button class="clear" id="clear">Clear chat</button></div></div>
+</main><footer>IBRO AI · Keep your API key private. AI responses can make mistakes.</footer>
+</div>
+<script>
+const chat=document.querySelector('#chat'), input=document.querySelector('#prompt'), send=document.querySelector('#send');
+let messages=[];
+function addMessage(role,content){const row=document.createElement('div');row.className='msg '+role;const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'YOU':'I';const b=document.createElement('div');b.className='bubble';b.textContent=content;row.append(av,b);chat.append(row);row.scrollIntoView({behavior:'smooth',block:'end'});return b;}
+async function submit(text){text=(text??input.value).trim();if(!text||send.disabled)return;document.querySelector('#welcome').hidden=true;document.querySelector('#suggestions').hidden=true;input.value='';input.style.height='auto';messages.push({role:'user',content:text});addMessage('user',text);const bubble=addMessage('assistant','IBRO AI is thinking…');send.disabled=true;
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Something went wrong.');bubble.textContent=data.reply;messages.push({role:'assistant',content:data.reply});}
+catch(e){bubble.textContent='Connection notice: '+e.message;}
+finally{send.disabled=false;input.focus();}}
+send.addEventListener('click',()=>submit());input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,140)+'px';});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.prompt)));
+document.querySelector('#clear').addEventListener('click',()=>{messages=[];chat.replaceChildren();document.querySelector('#welcome').hidden=false;document.querySelector('#suggestions').hidden=false;input.focus();});
+</script></body></html>
